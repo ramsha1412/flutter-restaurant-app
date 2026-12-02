@@ -16,44 +16,46 @@ class _IntroPageState extends State<IntroPage> {
       padding: const EdgeInsets.all(8.0),
       child: Scaffold(
         backgroundColor: const Color.fromARGB(255, 141, 52, 45),
-        body: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              const SizedBox(height: 25,),
-              Text("CRAVE CLUB",
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 30,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 25),
-              Padding(
-                padding: const EdgeInsets.all(50.0),
-                child: Image.asset('lib/images/burger.png')
-                ),
-              const SizedBox(height: 25),
-              Text("HIT THE SPOT",
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 44,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                "No boring bites, no long waits. Just hot, messy, feel-good fast food crafted to hit the spot every single time.",
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                const SizedBox(height: 25,),
+                Text("CRAVE CLUB",
                   style: GoogleFonts.dmSerifDisplay(
-                    fontSize: 12,
-                    color: Colors.grey[300],
+                    fontSize: 30,
+                    color: Colors.white,
                   ),
-              ),
-              MyButton(
-                text: "Get Started", 
-                onTap: () {
-                  Navigator.pushNamed(context, '/menupage');
-                })
-            ],),
+                ),
+                const SizedBox(height: 25),
+                Padding(
+                  padding: const EdgeInsets.all(50.0),
+                  child: Image.asset('lib/images/burger.png')
+                  ),
+                const SizedBox(height: 25),
+                Text("HIT THE SPOT",
+                  style: GoogleFonts.dmSerifDisplay(
+                    fontSize: 44,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  "No boring bites, no long waits. Just hot, messy, feel-good fast food crafted to hit the spot every single time.",
+                    style: GoogleFonts.dmSerifDisplay(
+                      fontSize: 12,
+                      color: Colors.grey[300],
+                    ),
+                ),
+                MyButton(
+                  text: "Get Started", 
+                  onTap: () {
+                    Navigator.pushNamed(context, '/menupage');
+                  })
+              ],),
+          ),
         ),
       ),
     );

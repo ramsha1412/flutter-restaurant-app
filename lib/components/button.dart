@@ -12,19 +12,22 @@ class MyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(color: Colors.red, borderRadius: BorderRadius.circular(15)),
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              text,
-              style: TextStyle(color: Colors.white),),
-            const SizedBox(width: 10,),
-              Icon(Icons.arrow_forward, color: Colors.white,)
-          ],
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(color: const Color.fromARGB(255, 156, 90, 85), borderRadius: BorderRadius.circular(15)),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                text,
+                style: TextStyle(color: Colors.white),),
+              const SizedBox(width: 10,),
+                Icon(Icons.arrow_forward, color: Colors.white,)
+            ],
+          ),
         ),
       ),
     );
