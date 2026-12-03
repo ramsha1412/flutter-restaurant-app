@@ -6,6 +6,8 @@ import 'package:restraunt_app/themes/color.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:restraunt_app/models/food.dart';
 import 'package:restraunt_app/pages/food_details_page.dart';
+import 'package:provider/provider.dart';
+import 'package:restraunt_app/models/shop.dart'; 
 
 class MenuPage extends StatefulWidget {
   const MenuPage({super.key});
@@ -16,17 +18,20 @@ class MenuPage extends StatefulWidget {
 
 class _MenuPageState extends State<MenuPage> {
   
-  List foodMenu = [
-    Food(name: "Fries", price: "5.00", imagePath: 'lib/images/french-fries.png', rating: '4.0'),
-    Food(name: "Fried Chicken", price: '10.00', imagePath: 'lib/images/fried-chicken.png', rating: '4.2')
-  ];
+  
   void navigateToFoodDetails(int index) {
+
+    final shop = context.read<Shop>();
+    final foodMenu = shop.foodMenu;
+
     Navigator.push(context, MaterialPageRoute(builder: (context) => FoodDetailsPage(
       food: foodMenu[index],
     )));
   }
   @override
   Widget build(BuildContext context) {
+    final shop = context.read<Shop>();
+    final foodMenu = shop.foodMenu;
     return Scaffold(
       backgroundColor: Colors.grey[300],
       appBar: AppBar(
@@ -40,6 +45,13 @@ class _MenuPageState extends State<MenuPage> {
 
         ),
         title: Text('Menu', style: TextStyle(color: Colors.grey[900],)),
+        actions: [
+          IconButton(
+            onPressed: (){
+              Navigator.pushNamed(context, '/cartpage');
+            }, 
+            icon: Icon(Icons.shopping_cart))
+        ],
       ),
       body: SafeArea(
         

@@ -3,7 +3,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:restraunt_app/components/button.dart';
 import 'package:restraunt_app/models/food.dart';
+import 'package:restraunt_app/models/shop.dart';
 import 'package:restraunt_app/themes/color.dart';
+import 'package:provider/provider.dart';
 
 class FoodDetailsPage extends StatefulWidget {
   final Food food;
@@ -20,6 +22,27 @@ class _FoodDetailsPageState extends State<FoodDetailsPage> {
   
   @override
   Widget build(BuildContext context) {
+    void addToCart(){
+      if(count > 0){
+        final shop = context.read<Shop>();
+        shop.addToCart(widget.food, count);
+        showDialog(
+          context: context, 
+          barrierDismissible: false,
+          builder: (dialogContext) => AlertDialog(
+            backgroundColor: primaryColor,
+            content: const Text('Successfully added to cart', style: TextStyle(color: Colors.white,), textAlign: TextAlign.center,),
+            actions: [
+              IconButton(
+                onPressed: (){
+                  Navigator.pop(dialogContext);
+                  Navigator.pop(context);
+                }, 
+                icon: const Icon(Icons.done, color: Colors.white, size: 20,))
+            ],
+          ),);
+      }
+    }
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -94,7 +117,7 @@ class _FoodDetailsPageState extends State<FoodDetailsPage> {
                 ),
                  Padding(
                    padding: const EdgeInsets.all(25.0),
-                   child: MyButton(text: 'Add to Cart', onTap: () {},),
+                   child: MyButton(text: 'Add to Cart', onTap: addToCart,),
                  )
                      
               ],
